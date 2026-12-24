@@ -1,0 +1,17 @@
+{
+  "name": "release-it",
+  "description": "Take approved work all the way out - open a PR, fix CI, merge, release, and confirm the deploy. Runs only when you invoke /release-it.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Victor Hahn",
+    "email": "vhahnwebdev@gmail.com"
+  },
+  "category": "workflow",
+  "keywords": [
+    "release",
+    "pull-request",
+    "ci",
+    "merge",
+    "deploy"
+  ]
+}
