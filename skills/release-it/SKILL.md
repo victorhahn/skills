@@ -28,7 +28,7 @@ Never do these, even to get to green:
 - The working tree or branch holds changes unrelated to the approved work.
 - The release method or version number is unclear.
 - A merge conflict needs a judgment call about behavior.
-- The release or deploy fails after the merge. Do not roll back, re-tag or delete a release on your own.
+- The release or deploy fails after the merge, apart from the one rerun allowed in step 6. Do not roll back, re-tag or delete a release on your own.
 
 When you stop, give the PR link, what is blocking, and your recommended option.
 
@@ -89,10 +89,11 @@ Release the merge commit (`gh pr view <number> --json mergeCommit`), using the m
 ## 6. Confirm the deploy
 
 1. Find the run the release or merge started (`gh run list`), then `gh run watch <run-id> --exit-status`. A workflow can take a few seconds to appear, and a path filter may mean none should.
-2. If the repo documents a health check or live URL, check it.
+2. If the run failed on an obvious runner failure, rerun it once without asking: `gh run rerun <run-id> --failed`, then watch again. Obvious means the log shows the runner or network breaking, such as a stalled or failed package download, checkout or cache, or a lost runner, **and** nothing had started changing the deploy target. A failing test, build or type check is not one. If in doubt, or the rerun fails too, stop and ask.
+3. If the repo documents a health check or live URL, check it.
 
 A merged PR is not a finished release. Only call it released once the run succeeded.
 
 ## Report
 
-State the PR link, merge commit, version and release link, deploy result, any CI fixes you made, and anything you could not verify.
+State the PR link, merge commit, version and release link, deploy result, any CI fixes you made or runs you reran (and why), and anything you could not verify.
